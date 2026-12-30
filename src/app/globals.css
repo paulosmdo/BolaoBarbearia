@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-graphite-950: #09090b;
+  --color-graphite-900: #111114;
+  --color-graphite-850: #16161a;
+  --color-graphite-800: #1c1c21;
+  --color-graphite-700: #2a2a31;
+  --color-graphite-600: #3a3a43;
+  --color-gold-200: #fbecbc;
+  --color-gold-300: #f5d98a;
+  --color-gold-400: #e8c25a;
+  --color-gold-500: #d4a62c;
+  --color-gold-600: #a67d12;
+  --color-mega-300: #6ee7b0;
+  --color-mega-400: #2fd08a;
+  --color-mega-500: #209869;
+  --color-mega-600: #157a52;
+  --color-barber-red: #d7263d;
+  --color-barber-blue: #1f4fd6;
+
+  --font-display: var(--font-bebas), "Impact", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-barber: barber-scroll 1.6s linear infinite;
+  --animate-barber-turbo: barber-scroll 0.18s linear infinite;
+  --animate-glow: glow-pulse 1.8s ease-in-out infinite;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+
+  @keyframes barber-scroll {
+    from { background-position: 0 0; }
+    to { background-position: 0 56px; }
+  }
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(232 194 90 / 0.55), 0 0 14px 2px rgb(47 208 138 / 0.35); }
+    50% { box-shadow: 0 0 0 6px rgb(232 194 90 / 0), 0 0 26px 8px rgb(47 208 138 / 0.6); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgb(212 166 44 / 0.13), transparent 60%),
+    radial-gradient(900px 500px at 100% 30%, rgb(32 152 105 / 0.09), transparent 60%),
+    var(--color-graphite-950);
+  color: #ececf1;
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+@utility gold-text {
+  background: linear-gradient(100deg, #a67d12 0%, #f5d98a 22%, #fff4cf 35%, #e8c25a 50%, #a67d12 70%, #f5d98a 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+@utility gold-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-graphite-900), var(--color-graphite-900)) padding-box,
+    linear-gradient(135deg, rgb(245 217 138 / 0.65), rgb(166 125 18 / 0.15) 40%, rgb(245 217 138 / 0.5)) border-box;
+}
+@utility barber-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-barber-red) 0 10px,
+    #f7f7f7 10px 20px,
+    var(--color-barber-blue) 20px 30px,
+    #f7f7f7 30px 40px
+  );
+  background-size: 56px 56px;
+}
+@utility card {
+  @apply rounded-2xl gold-border shadow-[0_10px_40px_-20px_rgb(0_0_0/0.9)];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-gold {
+  @apply btn text-graphite-950 bg-linear-to-b from-gold-300 to-gold-500 hover:from-gold-200 hover:to-gold-400 shadow-[0_6px_20px_-8px_rgb(232_194_90/0.8)];
+}
+@utility btn-ghost {
+  @apply btn border border-graphite-600 bg-graphite-800/70 text-zinc-200 hover:border-gold-500/60 hover:text-gold-300;
+}
+@utility btn-danger {
+  @apply btn border border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20;
+}
+@utility input {
+  @apply w-full rounded-xl border border-graphite-600 bg-graphite-850 px-3 py-2.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-500 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25;
+}
+@utility label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-text { animation: none; }
+}

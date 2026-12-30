@@ -44,6 +44,9 @@ export interface MemeAssets {
   danca2: string;
   nota200: string;
   dolar: string;
+  /** Efeito curto de caixa registradora */
+  chaChing: string;
+  /** Música em loop da festa */
   sound: string;
 }
 

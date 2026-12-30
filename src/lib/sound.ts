@@ -108,6 +108,19 @@ export function startBeat(bpm = 130, onBeat?: (step: number) => void): () => voi
   return () => window.clearInterval(id);
 }
 
+/** Toca um efeito curto uma vez. Retorna false se o arquivo não existir/não tocar. */
+export async function playOnce(url: string): Promise<boolean> {
+  if (!url) return false;
+  try {
+    const el = new Audio(url);
+    el.volume = 0.9;
+    await el.play();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Tenta tocar o arquivo; se não existir, retorna null para cair no sintetizador. */
 export async function playFile(url: string): Promise<HTMLAudioElement | null> {
   if (!url) return null;

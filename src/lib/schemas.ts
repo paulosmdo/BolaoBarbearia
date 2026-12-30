@@ -81,6 +81,7 @@ export const settingsInputSchema = z.object({
     danca2: assetUrl,
     nota200: assetUrl,
     dolar: assetUrl,
+    chaChing: assetUrl,
     sound: assetUrl,
   }),
 });

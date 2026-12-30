@@ -125,6 +125,11 @@ export function SettingsTab({ settings, onSaved }: { settings: Settings; onSaved
             </div>
           ))}
           <label className="block">
+            <span className="label">Som de caixa registradora (cha-ching)</span>
+            <input className="input" value={memes.chaChing} onChange={(e) => setMemes({ ...memes, chaChing: e.target.value })} placeholder="/sounds/caixa-registradora.mp3" />
+            <span className="mt-1 block text-xs text-zinc-500">Toca uma vez quando a festa abre. Sem arquivo, usa o cha-ching sintetizado.</span>
+          </label>
+          <label className="block">
             <span className="label">Som da festa (MP3 opcional)</span>
             <input className="input" value={memes.sound} onChange={(e) => setMemes({ ...memes, sound: e.target.value })} placeholder="/sounds/celebracao.mp3" />
             <span className="mt-1 block text-xs text-zinc-500">Sem arquivo, toca o batidão sintetizado (caixa registradora + fanfarra + grave).</span>

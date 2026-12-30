@@ -9,7 +9,7 @@ import { MemeImage } from "@/components/ui/MemeImage";
 import { brl, plural } from "@/lib/format";
 import type { PrizeCounts } from "@/lib/lottery-math";
 import { VORCARO_QUOTES } from "@/lib/phrases";
-import { chaChing, fanfare, playFile, startBeat } from "@/lib/sound";
+import { chaChing, fanfare, playFile, playOnce, startBeat } from "@/lib/sound";
 import type { MemeAssets } from "@/lib/types";
 import {
   DancerFallback,
@@ -139,7 +139,7 @@ function OverlayContent({ level, onClose, memes, amount, perHead, counts, soundO
     let stopBeat: (() => void) | null = null;
     let el: HTMLAudioElement | null = null;
     let cancelled = false;
-    chaChing();
+    void playOnce(memes.chaChing).then((ok) => ok || cancelled || chaChing());
     const t1 = window.setTimeout(() => fanfare(level), 350);
     const t2 = window.setTimeout(async () => {
       el = await playFile(memes.sound);
@@ -156,7 +156,7 @@ function OverlayContent({ level, onClose, memes, amount, perHead, counts, soundO
       stopBeat?.();
       el?.pause();
     };
-  }, [soundOn, level, memes.sound]);
+  }, [soundOn, level, memes.sound, memes.chaChing]);
 
   // ESC fecha, trava o scroll e fecha sozinho nos níveis menores.
   useEffect(() => {
@@ -282,7 +282,7 @@ function OverlayContent({ level, onClose, memes, amount, perHead, counts, soundO
             />
             {photoLoaded && (
               <motion.div
-                className="absolute left-[18%] top-[26%] w-[64%]"
+                className="absolute left-[36.4%] top-[30.9%] w-[30%] rotate-[5deg]"
                 initial={{ y: -260, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 1.4, duration: 1.1, ease: "easeIn" }}

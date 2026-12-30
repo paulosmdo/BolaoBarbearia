@@ -73,6 +73,7 @@ export const DEFAULT_SETTINGS: Settings = {
     danca2: "/memes/danca-2.gif",
     nota200: "/memes/nota-200.png",
     dolar: "/memes/dolar.png",
+    chaChing: "/sounds/caixa-registradora.mp3",
     sound: "/sounds/celebracao.mp3",
   },
 };

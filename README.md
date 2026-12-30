@@ -63,23 +63,36 @@ Também roda em VPS ou Docker com `npm run build && npm start`; aí dá para man
 
 ## 🖼️ Memes, GIFs e som (plug-and-play)
 
-Coloque os arquivos nestas pastas, **com estes nomes exatos**:
+Os arquivos ficam nestas pastas, **com estes nomes exatos** (✅ = já incluído no projeto):
 
 ```
 public/
 ├── memes/
-│   ├── vorcaro.png     ← recorte do Vorcaro (PNG com fundo transparente fica melhor; formato retrato ~4:5)
-│   ├── danca-1.gif     ← GIF de dança do canto esquerdo
-│   ├── danca-2.gif     ← GIF de dança do canto direito
-│   ├── nota-200.png    ← nota de R$ 200 (lobo-guará) da chuva de dinheiro
-│   └── dolar.png       ← nota de dólar da chuva de dinheiro
+│   ├── vorcaro.png              ✅ recorte com fundo transparente, 4:5 (os óculos "deal with it" estão alinhados a ele)
+│   ├── nota-200.png             ✅ verso da nota de R$ 200 (lobo-guará)
+│   ├── dolar.png                ✅ nota de US$ 100
+│   ├── danca-1.gif              ⬜ GIF de dança do canto esquerdo (sem arquivo: dançarina neon)
+│   └── danca-2.gif              ⬜ GIF de dança do canto direito (sem arquivo: dançarina neon)
 └── sounds/
-    └── celebracao.mp3  ← (opcional) música da festa, toca em loop
+    ├── caixa-registradora.mp3   ✅ "cha-ching" que toca quando a festa abre
+    └── celebracao.mp3           ⬜ (opcional) música da festa em loop (sem arquivo: batidão sintetizado)
 ```
 
-- **Sem os arquivos, nada quebra:** cada item tem uma arte reserva em SVG/CSS (magnata de terno com óculos pixelados, dançarinas neon, notas caricatas da "Barbearia") e o som vira um batidão sintetizado com Web Audio (caixa registradora + fanfarra + grave).
+### Créditos dos arquivos incluídos
+
+Todos com licença livre, sem exigência de atribuição, mas fica o registro:
+
+| Arquivo | Origem | Licença |
+| --- | --- | --- |
+| `vorcaro.png` | [Daniel Vorcaro - 2024.jpg](https://commons.wikimedia.org/wiki/File:Daniel_Vorcaro_-_2024.jpg), foto de Márcio Gustavo Vasconcelos. Fundo removido e enquadrado. | CC0 (domínio público) |
+| `nota-200.png` | [200 Brazil real Second Reverse.jpg](https://commons.wikimedia.org/wiki/File:200_Brazil_real_Second_Reverse.jpg), Banco Central do Brasil. Reduzida. | Domínio público |
+| `dolar.png` | [Obverse of the series 2009 $100 Federal Reserve Note.jpg](https://commons.wikimedia.org/wiki/File:Obverse_of_the_series_2009_$100_Federal_Reserve_Note.jpg), Bureau of Engraving and Printing. Reduzida. | Domínio público |
+| `caixa-registradora.mp3` | [Cash register.ogg](https://commons.wikimedia.org/wiki/File:Cash_register.ogg) (Wikimedia Commons). Convertido para MP3. | Domínio público |
+
+Se trocar a foto do Vorcaro por outra, ajuste a posição dos óculos em `MillionaireCelebrationOverlay.tsx` (procure `PixelShades`): eles estão calibrados para olhos a ~33% da altura de um recorte 4:5.
+
+- **Arquivo faltando não quebra nada:** cada item tem uma arte reserva em SVG/CSS (magnata de terno com óculos pixelados, dançarinas neon, notas caricatas da "Barbearia") e o som vira um batidão sintetizado com Web Audio (caixa registradora + fanfarra + grave).
 - **Trocar sem mexer no código:** em `/admin` → aba **Barbearia & Memes**, cole outro caminho (`/memes/outro.gif`) ou uma URL `https://...`. Tem prévia ao lado de cada campo e botão para voltar ao padrão.
-- Os óculos "deal with it" caem por cima da foto do Vorcaro na altura dos olhos de um recorte retrato padrão; se ficar torto, ajuste o enquadramento da imagem.
 - Use só imagens que vocês têm direito de usar, ainda mais se o link for compartilhado fora do grupo.
 
 ---
